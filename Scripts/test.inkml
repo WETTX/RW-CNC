@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ink xmlns="http://w3.org">
+  
+  <!-- Описание формата передаваемых данных (каналы) -->
+  <definitions>
+    <traceFormat id="format1">
+      <channel name="X" type="decimal" units="mm"/>
+      <channel name="Y" type="decimal" units="mm"/>
+      <channel name="F" type="decimal" units="dev"/> <!-- Сила нажатия -->
+    </traceFormat>
+  </definitions>
+
+  <!-- Первый штрих: горизонтальная верхняя черта буквы "Т" -->
+  <trace id="stroke1" traceFormatRef="#format1">
+    10.0 10.0 10, 15.0 10.0 0.8, 20.0 10.0 0.7, 25.0 10 0.4
+  </trace>
+
+  <!-- Второй штрих: вертикальная ножка буквы "Т" -->
+  <trace id="stroke2" traceFormatRef="#format1">
+    17.5 10.0 0.6, 17.6 15.0 0.9, 17.4 20.0 0.8, 17.5 25.0 0.3
+  </trace>
+
+  <!-- Группировка штрихов и их семантическая разметка (распознанный текст) -->
+  <traceGroup id="letter_T">
+    <annotation type="truth">Т</annotation>
+    <traceView traceDataRef="#stroke1"/>
+    <traceView traceDataRef="#stroke2"/>
+  </traceGroup>
+
+</ink>

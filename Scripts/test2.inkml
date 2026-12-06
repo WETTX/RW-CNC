@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ink xmlns="http://w3.org">
+  
+  <!-- Описание формата передаваемых данных (каналы) -->
+  <definitions>
+    <traceFormat id="format1">
+      <channel name="X" type="decimal" units="mm"/>
+      <channel name="Y" type="decimal" units="mm"/>
+      <channel name="F" type="decimal" units="dev"/> <!-- Сила нажатия -->
+    </traceFormat>
+  </definitions>
+
+  <trace id="stroke1" traceFormatRef="#format1">
+    50 50, 60 40, 75 33, 90 30, 105 33, 120 40, 130 50
+  </trace>
+  <trace id="stroke2" traceFormatRef="#format1">
+    1 2, 5 7, 5 2
+  </trace>
+
+  <!-- Группировка штрихов и их семантическая разметка (распознанный текст) -->
+  <traceGroup id="letter_T">
+    <annotation type="truth">Т</annotation>
+    <traceView traceDataRef="#stroke1"/>
+    <traceView traceDataRef="#stroke2"/>
+  </traceGroup>
+
+</ink>
