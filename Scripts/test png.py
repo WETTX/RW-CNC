@@ -30,8 +30,8 @@ def inkml_to_png(inkml_path, output_path):
 
         plt.plot(x_coords, y_coords, color='black', linewidth=2)
 
-    plt.axis('equal')
-    plt.axis('off')  # Убираем оси и рамки
+    # plt.axis('equal')
+    # plt.axis('off')  # Убираем оси и рамки
     plt.savefig(output_path, bbox_inches='tight', pad_inches=0.1, dpi=300)
     plt.close()
 
